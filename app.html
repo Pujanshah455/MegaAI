@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 MegaAI - AI Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Light theme variables */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --primary-color: #6366f1;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --border-color: #cbd5e1;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --transition-fast: 0.15s ease;
+            --transition-base: 0.2s ease;
+            --transition-slow: 0.3s ease;
+        }
+        
+        .dark-mode {
+            /* Dark theme variables */
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary-color: #818cf8;
+            --success-color: #34d399;
+            --warning-color: #fbbf24;
+            --danger-color: #f87171;
+            --border-color: #475569;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+        }
+        
+        .app-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 2rem;
+        }
+        
+        .form-container {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            border: 2px solid transparent;
+            transition: var(--transition-base);
+        }
+        
+        .form-container:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .input-group label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            padding: 0.75rem;
+            background: var(--bg-primary);
+            border: 2px solid var(--bg-hover);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition-fast);
+        }
+        
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+        }
+        
+        .result-box {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            display: none;
+        }
+        
+        .result-box.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .result-box.success {
+            border-left-color: var(--success-color);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.1));
+        }
+        
+        .result-box.warning {
+            border-left-color: var(--warning-color);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.1));
+        }
+        
+        .result-box.danger {
+            border-left-color: var(--danger-color);
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(248, 113, 113, 0.1));
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .analysis-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        @media (max-width: 768px) {
+            .analysis-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metric-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .metric {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--bg-hover);
+        }
+        
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--bg-hover);
+            padding: 2rem;
+            text-align: center;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-hover);
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .theme-toggle-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--bg-hover);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            height: 40px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-base);
+        }
+        
+        .theme-toggle-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary-color);
+        }
+        
+        .theme-toggle-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <span class="logo-text">MegaAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#health" class="nav-link active">Health</a></li>
+                <li><a href="#finance" class="nav-link">Finance</a></li>
+                <li><a href="#spam" class="nav-link">Spam Detection</a></li>
+                <li><a href="#resume" class="nav-link">Resume</a></li>
+                <li><a href="auth.html" class="nav-link">Login</a></li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle-btn" title="Toggle dark/light mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <h1 class="section-title">MegaAI <span class="gradient-text">Applications</span></h1>
+        <p class="section-subtitle">Try our AI-powered tools with your data</p>
+
+        <!-- Health Prediction Section -->
+        <section id="health">
+            <div class="form-container">
+                <h2>🏥 Health Predictions</h2>
+                
+                <!-- Diabetes Prediction -->
+                <div style="margin-top: 2rem;">
+                    <h3>🩸 Diabetes Prediction</h3>
+                    <form id="diabetesForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Pregnancies</label>
+                                <input type="number" name="pregnancies" value="1" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Glucose Level (mg/dL)</label>
+                                <input type="number" name="glucose" value="120" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Blood Pressure (mmHg)</label>
+                                <input type="number" name="bloodPressure" value="70" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Skin Thickness (mm)</label>
+                                <input type="number" name="skinThickness" value="20" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Insulin (μU/mL)</label>
+                                <input type="number" name="insulin" value="80" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>BMI (kg/m²)</label>
+                                <input type="number" name="bmi" value="25" step="0.1" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Diabetes Pedigree Function</label>
+                                <input type="number" name="diabetesPedigreeFunction" value="0.5" step="0.01" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Age (years)</label>
+                                <input type="number" name="age" value="30" min="1">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Predict Diabetes Risk</button>
+                    </form>
+                    <div id="diabetesResult" class="result-box"></div>
+                </div>
+
+                <!-- BMI Calculator -->
+                <div style="margin-top: 3rem;">
+                    <h3>⚖️ BMI Calculator</h3>
+                    <form id="bmiForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Height (cm)</label>
+                                <input type="number" name="height" value="170" min="50" max="250">
+                            </div>
+                            <div class="input-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" name="weight" value="65" min="20" max="300" step="0.1">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Calculate BMI</button>
+                    </form>
+                    <div id="bmiResult" class="result-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finance Section -->
+        <section id="finance">
+            <div class="form-container">
+                <h2>💰 Finance Calculators</h2>
+                
+                <!-- Budget Planner -->
+                <div style="margin-top: 2rem;">
+                    <h3>📊 Budget Planner</h3>
+                    <form id="budgetForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Monthly Income (₹)</label>
+                                <input type="number" name="income" value="50000" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Housing/Rent (₹)</label>
+                                <input type="number" name="housing" value="15000" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Food & Groceries (₹)</label>
+                                <input type="number" name="food" value="8000" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Transportation (₹)</label>
+                                <input type="number" name="transport" value="5000" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Utilities (₹)</label>
+                                <input type="number" name="utilities" value="3000" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Entertainment (₹)</label>
+                                <input type="number" name="entertainment" value="4000" min="0">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Analyze Budget</button>
+                    </form>
+                    <div id="budgetResult" class="result-box"></div>
+                </div>
+
+                <!-- Investment Calculator -->
+                <div style="margin-top: 3rem;">
+                    <h3>📈 Investment Calculator</h3>
+                    <form id="investmentForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Initial Investment (₹)</label>
+                                <input type="number" name="principal" value="10000" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Monthly Contribution (₹)</label>
+                                <input type="number" name="monthly" value="5000" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Annual Return (%)</label>
+                                <input type="number" name="rate" value="12" step="0.1" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Investment Period (years)</label>
+                                <input type="number" name="years" value="10" min="1">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Calculate Growth</button>
+                    </form>
+                    <div id="investmentResult" class="result-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spam Detection Section -->
+        <section id="spam">
+            <div class="form-container">
+                <h2>📩 Spam Detection</h2>
+                <form id="spamForm">
+                    <div class="input-group">
+                        <label>Enter Message to Check</label>
+                        <textarea name="message" rows="5" placeholder="Enter SMS or message text here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Check Message</button>
+                </form>
+                <div id="spamResult" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- Resume Screening Section -->
+        <section id="resume">
+            <div class="form-container">
+                <h2>📄 Resume Screening</h2>
+                <form id="resumeForm" enctype="multipart/form-data">
+                    <div class="file-upload" onclick="document.getElementById('resumeFile').click()">
+                        <p>📤 Click to upload resume (PDF, DOCX, TXT)</p>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            Max file size: 16MB
+                        </p>
+                        <input type="file" id="resumeFile" name="file" accept=".pdf,.docx,.txt">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Analyze Resume</button>
+                </form>
+                <div id="resumeResult" class="result-box"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="api-connector.js"></script>
+    <script>
+        // Theme toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.querySelector('.theme-icon');
+            
+            // Check for saved theme preference or respect OS preference
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            
+            // Apply saved theme or default to light
+            if (savedTheme === 'dark' || (!savedTheme && prefersDarkScheme.matches)) {
+                document.body.classList.add('dark-mode');
+                themeIcon.textContent = '☀️'; // Sun icon for light mode (when in dark mode)
+            } else {
+                themeIcon.textContent = '🌙'; // Moon icon for dark mode (when in light mode)
+            }
+            
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                
+                // Update icon based on current theme
+                if (document.body.classList.contains('dark-mode')) {
+                    themeIcon.textContent = '☀️'; // Sun icon when in dark mode
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeIcon.textContent = '🌙'; // Moon icon when in light mode
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // Finance Advisor - Budget Planner Performance Fix
+            const budgetForm = document.getElementById('budgetForm');
+            const budgetResult = document.getElementById('budgetResult');
+            let budgetChart;
+        
+            if (budgetForm) {
+                budgetForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                            
+                    const submitButton = budgetForm.querySelector('button[type="submit"]');
+                    const originalButtonText = submitButton.textContent;
+                    submitButton.innerHTML = '<span class="loading"></span> Analyzing...';
+                    submitButton.disabled = true;
+        
+                    // Using a short timeout to provide feedback without feeling slow.
+                    // The calculation is instant, this just improves UX.
+                    setTimeout(() => {
+                        const formData = new FormData(budgetForm);
+                        const income = parseFloat(formData.get('income')) || 0;
+                        const housing = parseFloat(formData.get('housing')) || 0;
+                        const food = parseFloat(formData.get('food')) || 0;
+                        const transport = parseFloat(formData.get('transport')) || 0;
+                        const utilities = parseFloat(formData.get('utilities')) || 0;
+                        const entertainment = parseFloat(formData.get('entertainment')) || 0;
+        
+                        const totalExpenses = housing + food + transport + utilities + entertainment;
+                        const savings = income - totalExpenses;
+                                
+                        let resultClass = 'success';
+        
+                        if (savings < 0) {
+                            resultClass = 'danger';
+                        } else if (income > 0 && (savings / income) < 0.1) {
+                            resultClass = 'warning';
+                        }
+
+                        // Destroy previous chart if it exists
+                        if (budgetChart) {
+                            budgetChart.destroy();
+                        }
+        
+                        let resultHTML = `<h4>Budget Analysis</h4>
+                        <div class="analysis-layout">
+                            <div>
+                                <div class="metric-display" style="grid-template-columns: 1fr; gap: 1.5rem;">
+                                    <div class="metric">
+                                        <div class="metric-value">₹${income.toLocaleString('en-IN')}</div>
+                                        <div class="metric-label">Total Income</div>
+                                    </div>
+                                    <div class="metric">
+                                        <div class="metric-value">₹${totalExpenses.toLocaleString('en-IN')}</div>
+                                        <div class="metric-label">Total Expenses</div>
+                                    </div>
+                                    <div class="metric">
+                                        <div class="metric-value" style="color: ${savings >= 0 ? 'var(--success-color)' : 'var(--danger-color)'};">₹${savings.toLocaleString('en-IN')}</div>
+                                        <div class="metric-label">Net Savings</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="budgetChart"></canvas>
+                            </div>
+                        </div>`;
+        
+                        if (income > 0) {
+                            const savingsPercentage = ((savings / income) * 100).toFixed(1);
+                            if (savings < 0) {
+                                resultHTML += `<p style="margin-top: 1rem; color: var(--danger-color); font-weight: 600;">Warning: You are spending ₹${Math.abs(savings).toLocaleString('en-IN')} more than your income!</p>`;
+                            } else {
+                                resultHTML += `<p style="margin-top: 1rem; color: var(--success-color); font-weight: 600;">Great! You are saving ${savingsPercentage}% of your income.</p>`;
+                            }
+                        }
+        
+                        budgetResult.innerHTML = resultHTML;
+                        budgetResult.className = `result-box show ${resultClass}`;
+        
+                        // Create new chart
+                        const ctx = document.getElementById('budgetChart').getContext('2d');
+                        budgetChart = new Chart(ctx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: ['Housing', 'Food', 'Transport', 'Utilities', 'Entertainment'],
+                                datasets: [{
+                                    label: 'Expenses Breakdown',
+                                    data: [housing, food, transport, utilities, entertainment],
+                                    backgroundColor: ['#ef4444', '#f97316', '#f59e0b', '#84cc16', '#22c55e'],
+                                    borderColor: 'var(--bg-card)',
+                                    borderWidth: 2
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                        labels: { color: 'var(--text-secondary)' }
+                                    },
+                                    title: { display: false }
+                                }
+                            }
+                        });
+
+                        submitButton.innerHTML = originalButtonText;
+                        submitButton.disabled = false;
+                    }, 300); // Fast, but allows loading spinner to be visible for UX.
+                });
+            }
+        });
+    </script>
+</body>
+</html>

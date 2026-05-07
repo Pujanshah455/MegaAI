@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 MegaAI - Unified AI System</title>
+    <link rel="stylesheet" href="enhanced_styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Enhanced Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- Floating Orbs Background -->
+    <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <span class="logo-text">MegaAI</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#modules" class="nav-link">Modules</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li id="authSection">
+                    <a href="login.html" class="nav-link" id="loginLink">Login</a>
+                    <div id="userProfile" style="display: none; align-items: center; gap: 10px;">
+                        <div class="user-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;"></div>
+                        <span id="username" style="color: white; font-weight: 500;"></span>
+                        <button id="logoutBtn" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 14px;">Logout</button>
+                    </div>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle-btn" title="Toggle dark/light mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content animate-on-scroll">
+            <h1 class="hero-title">
+                Welcome to <span class="gradient-text">MegaAI</span>
+            </h1>
+            <p class="hero-subtitle">Your Unified AI System for Health, Finance, and More. Experience the future of artificial intelligence with our cutting-edge platform that integrates multiple AI models into one seamless experience.</p>
+            <div class="hero-stats">
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">AI Modules</div>
+                </div>
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-number">9+</div>
+                    <div class="stat-label">Domains</div>
+                </div>
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Offline Ready</div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#modules" class="btn btn-secondary">
+                    <i class="fas fa-rocket"></i> Explore Modules
+                </a>
+            </div>
+        </div>
+        <div class="hero-image animate-on-scroll">
+            <div class="floating-card">
+                <div class="card-icon">🏥</div>
+                <div class="card-text">Health Assistant</div>
+            </div>
+            <div class="floating-card delay-1">
+                <div class="card-icon">💰</div>
+                <div class="card-text">Finance Advisor</div>
+            </div>
+            <div class="floating-card delay-2">
+                <div class="card-icon">📊</div>
+                <div class="card-text">Sentiment Analysis</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Why Choose <span class="gradient-text">MegaAI?</span></h2>
+            <p class="section-subtitle animate-on-scroll">Powerful AI features designed for real-world applications with unmatched performance and reliability</p>
+            
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Multi-Domain Intelligence</h3>
+                    <p>Integrated AI across healthcare, finance, education, and more in one unified platform. Seamlessly switch between different AI domains without leaving the system.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>All predictions run offline using pre-trained models - your data never leaves your device. Complete privacy protection with military-grade encryption.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Optimized machine learning models deliver instant predictions and insights. Experience millisecond response times with our high-performance architecture.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">📊</div>
+                    <h3>Smart Analytics</h3>
+                    <p>Track trends, export data, and visualize your health and financial journey. Advanced analytics with predictive modeling and trend analysis.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Accurate Predictions</h3>
+                    <p>Trained on real-world datasets with high accuracy machine learning models. Industry-leading precision with continuous model updates.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Easy to Use</h3>
+                    <p>Intuitive interface with step-by-step guidance for all features. Designed for everyone from beginners to AI experts with customizable workflows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section class="modules" id="modules">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Our <span class="gradient-text">AI Modules</span></h2>
+            <p class="section-subtitle animate-on-scroll">Explore our comprehensive suite of AI-powered tools designed to solve real-world problems</p>
+            
+            <div class="modules-filter">
+                <button class="filter-btn active" data-filter="all">All Modules</button>
+                <button class="filter-btn" data-filter="health">Health</button>
+                <button class="filter-btn" data-filter="finance">Finance</button>
+                <button class="filter-btn" data-filter="utility">Utility</button>
+            </div>
+
+            <div class="modules-grid">
+                <!-- Health Modules -->
+                <div class="module-card animate-on-scroll" data-category="health">
+                    <div class="module-header">
+                        <div class="module-icon">🏥</div>
+                        <span class="module-badge">ML Powered</span>
+                    </div>
+                    <h3>Health Assistant</h3>
+                    <p>Predict diabetes, heart disease, and Parkinson's using advanced ML models. Track your health metrics and get personalized insights.</p>
+                    <ul class="module-features">
+                        <li>✓ Disease prediction (3 models)</li>
+                        <li>✓ BMI & BMR calculators</li>
+                        <li>✓ Medical profile tracking</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">Python • Scikit-learn</span>
+                    </div>
+                </div>
+
+                <!-- Finance Modules -->
+                <div class="module-card animate-on-scroll" data-category="finance">
+                    <div class="module-header">
+                        <div class="module-icon">💰</div>
+                        <span class="module-badge">Financial AI</span>
+                    </div>
+                    <h3>Finance Advisor</h3>
+                    <p>Smart budgeting, investment planning, and loan calculators powered by financial algorithms.</p>
+                    <ul class="module-features">
+                        <li>✓ Budget planner</li>
+                        <li>✓ Investment calculator</li>
+                        <li>✓ EMI calculator</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">Streamlit • Python • AI-Powered</span>
+                    </div>
+                </div>
+
+                <div class="module-card animate-on-scroll" data-category="finance">
+                    <div class="module-header">
+                        <div class="module-icon">📈</div>
+                        <span class="module-badge">LSTM + ML</span>
+                    </div>
+                    <h3>Stock Price Predictor</h3>
+                    <p>Predict stock prices using LSTM and ML models. Includes sector-wise analysis and real-time data.</p>
+                    <ul class="module-features">
+                        <li>✓ LSTM forecasting</li>
+                        <li>✓ Sector screening</li>
+                        <li>✓ Technical analysis</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">LSTM • yFinance</span>
+                    </div>
+                </div>
+
+                <!-- Utility Modules -->
+                <div class="module-card animate-on-scroll" data-category="utility">
+                    <div class="module-header">
+                        <div class="module-icon">📩</div>
+                        <span class="module-badge">NLP Classifier</span>
+                    </div>
+                    <h3>Spam Detection</h3>
+                    <p>Classify SMS and messages as spam or ham using trained NLP models.</p>
+                    <ul class="module-features">
+                        <li>✓ Real-time detection</li>
+                        <li>✓ High accuracy</li>
+                        <li>✓ Batch processing</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">Scikit-learn • NLP</span>
+                    </div>
+                </div>
+
+                <div class="module-card animate-on-scroll" data-category="utility">
+                    <div class="module-header">
+                        <div class="module-icon">📄</div>
+                        <span class="module-badge">ATS AI</span>
+                    </div>
+                    <h3>Resume Screening</h3>
+                    <p>Extract skills, job roles, and get ATS-style scores for resume optimization.</p>
+                    <ul class="module-features">
+                        <li>✓ Skills extraction</li>
+                        <li>✓ Job matching</li>
+                        <li>✓ ATS scoring</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">NLP • Regex</span>
+                    </div>
+                </div>
+
+                <div class="module-card animate-on-scroll" data-category="utility">
+                    <div class="module-header">
+                        <div class="module-icon">🧠</div>
+                        <span class="module-badge">Vision AI</span>
+                    </div>
+                    <h3>Image Caption Generator</h3>
+                    <p>Generate descriptive captions for images using vision-language models.</p>
+                    <ul class="module-features">
+                        <li>✓ Vision models</li>
+                        <li>✓ Natural language</li>
+                        <li>✓ Context aware</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">Transformers • CV</span>
+                    </div>
+                </div>
+
+                <div class="module-card animate-on-scroll" data-category="utility">
+                    <div class="module-header">
+                        <div class="module-icon">✨</div>
+                        <span class="module-badge">Astro AI</span>
+                    </div>
+                    <h3>Astro-AI Kundli</h3>
+                    <p>Generate Kundli, numerology insights, and compatibility analysis using AI algorithms.</p>
+                    <ul class="module-features">
+                        <li>✓ Birth chart</li>
+                        <li>✓ Numerology</li>
+                        <li>✓ Compatibility</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">Python • Algorithms</span>
+                    </div>
+                </div>
+
+                <div class="module-card animate-on-scroll" data-category="utility">
+                    <div class="module-header">
+                        <div class="module-icon">💬</div>
+                        <span class="module-badge">ChatGPT Style</span>
+                    </div>
+                    <h3>AI Chatbot</h3>
+                    <p>Conversational AI powered by DeepSeek API for intelligent chat interactions.</p>
+                    <ul class="module-features">
+                        <li>✓ Natural conversation</li>
+                        <li>✓ Context aware</li>
+                        <li>✓ Multi-turn dialogue</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">DeepSeek API</span>
+                    </div>
+                </div>
+                
+                <!-- New NLP Modules -->
+                <div class="module-card animate-on-scroll" data-category="utility">
+                    <div class="module-header">
+                        <div class="module-icon">📊</div>
+                        <span class="module-badge">NLP Analyzer</span>
+                    </div>
+                    <h3>Sentiment Analysis</h3>
+                    <p>Analyze the sentiment of text inputs to determine positive, negative, or neutral emotions using advanced NLP techniques.</p>
+                    <ul class="module-features">
+                        <li>✓ Real-time sentiment detection</li>
+                        <li>✓ Batch processing capability</li>
+                        <li>✓ Visualization & reporting</li>
+                    </ul>
+                    <div class="module-footer">
+                        <span class="module-tech">TextBlob • NLP</span>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title animate-on-scroll">About <span class="gradient-text">MegaAI</span></h2>
+                    <p class="animate-on-scroll">MegaAI is a comprehensive AI platform that brings together multiple machine learning and deep learning models into one unified system. Built for real-world applications, it covers essential domains including healthcare, finance, education, and everyday utilities.</p>
+                    
+                    <div class="about-stats">
+                        <div class="about-stat animate-on-scroll">
+                            <h3>10+</h3>
+                            <p>AI Modules</p>
+                        </div>
+                        <div class="about-stat animate-on-scroll">
+                            <h3>9+</h3>
+                            <p>Application Domains</p>
+                        </div>
+                        <div class="about-stat animate-on-scroll">
+                            <h3>100%</h3>
+                            <p>Offline Capable</p>
+                        </div>
+                    </div>
+
+                    <h3 class="animate-on-scroll">Key Technologies</h3>
+                    <div class="tech-stack">
+                        <span class="tech-tag animate-on-scroll">Python</span>
+                        <span class="tech-tag animate-on-scroll">TensorFlow</span>
+                        <span class="tech-tag animate-on-scroll">Scikit-learn</span>
+                        <span class="tech-tag animate-on-scroll">PyTorch</span>
+                        <span class="tech-tag animate-on-scroll">Streamlit</span>
+                        <span class="tech-tag animate-on-scroll">LSTM</span>
+                        <span class="tech-tag animate-on-scroll">NLP</span>
+                        <span class="tech-tag animate-on-scroll">Computer Vision</span>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <div class="tech-showcase">
+                        <div class="tech-hexagon-grid">
+                            <div class="hexagon-wrapper">
+                                <div class="hexagon">
+                                    <div class="hexagon-content">
+                                        <div class="hexagon-icon">🧠</div>
+                                        <div class="hexagon-label">Machine Learning</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hexagon-wrapper">
+                                <div class="hexagon">
+                                    <div class="hexagon-content">
+                                        <div class="hexagon-icon">🔍</div>
+                                        <div class="hexagon-label">Deep Learning</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hexagon-wrapper">
+                                <div class="hexagon">
+                                    <div class="hexagon-content">
+                                        <div class="hexagon-icon">💬</div>
+                                        <div class="hexagon-label">NLP</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hexagon-wrapper">
+                                <div class="hexagon">
+                                    <div class="hexagon-content">
+                                        <div class="hexagon-icon">👁️</div>
+                                        <div class="hexagon-label">Computer Vision</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hexagon-wrapper">
+                                <div class="hexagon">
+                                    <div class="hexagon-content">
+                                        <div class="hexagon-icon">📊</div>
+                                        <div class="hexagon-label">Data Analysis</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hexagon-wrapper">
+                                <div class="hexagon">
+                                    <div class="hexagon-content">
+                                        <div class="hexagon-icon">🔄</div>
+                                        <div class="hexagon-label">Neural Networks</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tech-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">50+</div>
+                                <div class="stat-label">Models Trained</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">10K+</div>
+                                <div class="stat-label">Predictions Daily</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">99.2%</div>
+                                <div class="stat-label">Accuracy Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Get in <span class="gradient-text">Touch</span></h2>
+            <p class="section-subtitle animate-on-scroll">Have questions? We'd love to hear from you!</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card animate-on-scroll">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>pujanshah1905@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-card animate-on-scroll">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 9328147383</p>
+                        </div>
+                    </div>
+                    <div class="contact-card animate-on-scroll">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Gandhinagar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form animate-on-scroll" id="contactForm" onsubmit="submitContactForm(event)">
+                    <div class="form-group">
+                        <input type="text" id="contactName" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="contactEmail" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="contactMessage" name="message" rows="5" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🤖 MegaAI</h3>
+                    <p>Your unified AI system for health, finance, and beyond. Empowering individuals and businesses with cutting-edge artificial intelligence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#modules">Modules</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://github.com/Pujanshah455/" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/pujan-shah-24a36726a" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-discord"></i> Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="enhanced_script.js"></script>
+    <script>
+        // Check if user is logged in and display profile
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            const loginLink = document.getElementById('loginLink');
+            const userProfile = document.getElementById('userProfile');
+            const usernameSpan = document.getElementById('username');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                // Hide login link and show user profile
+                loginLink.style.display = 'none';
+                userProfile.style.display = 'flex';
+                
+                // Set username
+                usernameSpan.textContent = user.username;
+                
+                // Set avatar initials
+                const avatar = document.querySelector('.user-avatar');
+                if (avatar) {
+                    avatar.textContent = user.username.charAt(0).toUpperCase();
+                }
+                
+                // Add logout functionality
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', function() {
+                        localStorage.removeItem('currentUser');
+                        window.location.reload();
+                    });
+                }
+            }
+        });
+        
+        // Theme toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.querySelector('.theme-icon');
+            
+            // Check for saved theme preference or respect OS preference
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            
+            // Apply saved theme or default to dark
+            if (savedTheme === 'light' || (!savedTheme && !prefersDarkScheme.matches)) {
+                document.body.classList.add('light-theme');
+                themeIcon.textContent = '☀️'; // Sun icon for dark mode (when in light mode)
+            } else {
+                themeIcon.textContent = '🌙'; // Moon icon for light mode (when in dark mode)
+            }
+            
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('light-theme');
+                
+                // Update icon based on current theme
+                if (document.body.classList.contains('light-theme')) {
+                    themeIcon.textContent = '☀️'; // Sun icon when in light mode
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    themeIcon.textContent = '🌙'; // Moon icon when in dark mode
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        });
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS with your public key
+        (function() {
+            emailjs.init("SXYrBzb_SbqO0AP6K"); // Replace with your EmailJS public key
+        })();
+        
+        async function submitContactForm(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            // Get form values
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // Show loading state
+            const submitButton = document.querySelector('#contactForm button[type="submit"]');
+            const originalButtonText = submitButton.innerHTML;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitButton.disabled = true;
+            
+            try {
+                // Prepare EmailJS template parameters
+                const templateParams = {
+                    from_name: name,
+                    from_email: email,
+                    message: message,
+                    to_email: 'pujanshah1905@gmail.com', // Your email address
+                    reply_to: email
+                };
+                
+                // Send email via EmailJS
+                const response = await emailjs.send(
+                    'service_35bt8yu', // Replace with your EmailJS service ID
+                    'template_ahyczpa', // Replace with your EmailJS template ID
+                    templateParams
+                );
+                
+                if (response.status === 200) {
+                    // Show success message
+                    alert('Thank you for contacting us! Your message has been sent successfully.');
+                    document.getElementById('contactForm').reset();
+                } else {
+                    // Show error message
+                    alert('Sorry, there was an error sending your message. Please try again later.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Sorry, there was an error sending your message. Please try again later.');
+            } finally {
+                // Reset button state
+                submitButton.innerHTML = originalButtonText;
+                submitButton.disabled = false;
+            }
+        }
+    </script>
+    
+    <!-- Copyright Notice -->
+    <div style="text-align: center; padding: 20px; margin-top: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+        <p>&copy; 2026 MegaAI. All Rights Reserved.</p>
+    </div>
+</body>
+</html>

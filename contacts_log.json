@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Test User",
+    "email": "test@example.com",
+    "message": "Test message",
+    "timestamp": "2026-01-08T11:41:51.337370",
+    "error": "(535, b'5.7.8 Username and Password not accepted. For more information, go to\\n5.7.8  https://support.google.com/mail/?p=BadCredentials 98e67ed59e1d1-34f5f7c2666sm6586681a91.5 - gsmtp')"
+  },
+  {
+    "name": "Test User",
+    "email": "test@example.com",
+    "message": "Test message",
+    "timestamp": "2026-01-08T11:44:30.154259",
+    "error": "(535, b'5.7.8 Username and Password not accepted. For more information, go to\\n5.7.8  https://support.google.com/mail/?p=BadCredentials 41be03b00d2f7-c4cca72bfb8sm6917066a12.36 - gsmtp')"
+  }
+]

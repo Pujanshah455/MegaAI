@@ -1,0 +1,124 @@
+╔══════════════════════════════════════════════════════════════╗
+║         💰 FINANCE ADVISOR - QUICK START GUIDE              ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║  ISSUE: "Can't reach this page" when clicking Finance card  ║
+║  CAUSE: Streamlit server not running                        ║
+║                                                              ║
+╠══════════════════════════════════════════════════════════════╣
+║                   ✅ SOLUTION (2 OPTIONS)                    ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ OPTION 1: Start Server BEFORE Clicking Card (RECOMMENDED)   │
+└──────────────────────────────────────────────────────────────┘
+
+Step 1: Open Terminal/Command Prompt
+        cd C:\Users\shahp\Downloads\MegaAI_FullStack
+
+Step 2: Run Launcher
+        python launch_finance_advisor.py
+
+Step 3: Wait for Confirmation
+        ✅ All dependencies found!
+        🚀 Launching Finance Advisor...
+        🌐 Access the app at: http://localhost:8510
+
+Step 4: Go to Website & Click Finance Advisor Card
+        → Opens in new tab automatically ✅
+
+
+┌──────────────────────────────────────────────────────────────┐
+│ OPTION 2: Click Card Then Follow Instructions               │
+└──────────────────────────────────────────────────────────────┘
+
+Step 1: Click "Finance Advisor" card on homepage
+        ↓
+Step 2: Popup appears with instructions
+        ↓
+Step 3: Follow the steps shown:
+        1. Open terminal
+        2. Run: python launch_finance_advisor.py
+        3. Wait for port 8510
+        4. Click card again
+        ↓
+Step 4: Server starts, click card again
+        → Opens successfully ✅
+
+
+╔══════════════════════════════════════════════════════════════╣
+║                    🎯 KEY INFORMATION                         ║
+╠══════════════════════════════════════════════════════════════╣
+
+Port Number:     8510
+Launch Command:  python launch_finance_advisor.py
+Server URL:      http://localhost:8510
+App Location:    AI Finance Advisor/finance_advisor_streamlit.py
+
+
+╔══════════════════════════════════════════════════════════════╣
+║                 ⚡ WHAT'S DIFFERENT NOW?                      ║
+╠══════════════════════════════════════════════════════════════╣
+
+BEFORE (Generic Error):
+❌ "Unable to open Finance Advisor..."
+❌ No specific instructions
+❌ Confusing for users
+
+AFTER (Helpful Guidance):
+✅ Shows step-by-step startup instructions
+✅ Specific to Finance Advisor (not generic)
+✅ Offers to copy URL to clipboard
+✅ Tells you exactly which command to run
+✅ Guides you through the process
+
+
+╔══════════════════════════════════════════════════════════════╣
+║                  🔧 TROUBLESHOOTING                          ║
+╠══════════════════════════════════════════════════════════════╣
+
+Still can't connect?
+
+✓ Check if server is running:
+  Look for: "Local URL: http://localhost:8510"
+
+✓ Port already in use?
+  Close other Python processes first
+
+✓ Still issues?
+  1. Close terminal
+  2. Kill Python processes: taskkill /F /IM python.exe
+  3. Try again: python launch_finance_advisor.py
+
+
+╔══════════════════════════════════════════════════════════════╣
+║                     📋 COMMAND CHEAT SHEET                   ║
+╠══════════════════════════════════════════════════════════════╣
+
+Start Finance Advisor Only:
+  python launch_finance_advisor.py
+
+Start ALL Tools:
+  python launch_all_tools.py
+
+Check if port 8510 is listening:
+  netstat -an | findstr :8510
+
+Kill all Python processes:
+  taskkill /F /IM python.exe
+
+
+╔══════════════════════════════════════════════════════════════╣
+║                  🎉 EXPECTED BEHAVIOR                        ║
+╠══════════════════════════════════════════════════════════════╣
+
+IF SERVER RUNNING:
+  Click Card → Opens in new tab → Ready to use ✅
+
+IF SERVER NOT RUNNING:
+  Click Card → Popup with instructions → Follow steps → Works ✅
+
+
+╚══════════════════════════════════════════════════════════════╝
+
+Quick Reference: PORT 8510 | LAUNCH: python launch_finance_advisor.py

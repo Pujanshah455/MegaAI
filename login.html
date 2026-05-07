@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MegaAI</title>
+    <link rel="stylesheet" href="enhanced_styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Auth Page Specific Styles */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(15px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            margin-bottom: 2rem;
+            padding: 0.5rem;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-base);
+        }
+        
+        .auth-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all var(--transition-base);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+            background: rgba(99, 102, 241, 0.05);
+        }
+        
+        .otp-inputs {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .otp-input {
+            width: 50px !important;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .btn-auth {
+            width: 100%;
+            padding: 1.1rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: all var(--transition-base);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+            font-weight: 700;
+        }
+        
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl), var(--shadow-neon);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .auth-footer a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .password-toggle {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .resend-otp {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .resend-otp a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .resend-otp a:hover {
+            text-decoration: underline;
+        }
+        
+        .timer {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 1.5rem;
+            }
+            
+            .auth-header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .otp-input {
+                width: 40px !important;
+                height: 40px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+        
+        .step {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .step.completed {
+            background: var(--success-color, #10b981);
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        
+        .step.active .step-label {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .form-phase {
+            display: none;
+        }
+        
+        .form-phase.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .phase-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+        
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-base);
+        }
+        
+        .nav-btn.prev {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+        
+        .nav-btn.next, .nav-btn.submit {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- Floating Orbs Background -->
+    <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Welcome to <span class="gradient-text">MegaAI</span></h1>
+                <p>Sign in to access your AI-powered tools</p>
+            </div>
+            
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <span>1</span>
+                    <div class="step-label">Account</div>
+                </div>
+                <div class="step" data-step="2">
+                    <span>2</span>
+                    <div class="step-label">Verify</div>
+                </div>
+                <div class="step" data-step="3">
+                    <span>3</span>
+                    <div class="step-label">Complete</div>
+                </div>
+            </div>
+            
+            <!-- Multi-Phase Authentication Forms -->
+            <div class="auth-form" id="multiPhaseAuth">
+                <!-- Phase 1: Account Info -->
+                <div class="form-phase active" data-phase="1" id="phase1">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                    </div>
+                    
+                    <div class="form-group password-toggle">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" id="toggleLoginPassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="auth-footer">
+                        <a href="#" id="forgotPassword">Forgot Password?</a>
+                    </div>
+                    
+                    <div class="phase-navigation">
+                        <button type="button" class="nav-btn prev" disabled>Previous</button>
+                        <button type="button" class="nav-btn next" id="nextToPhase2">Next</button>
+                    </div>
+                </div>
+                
+                <!-- Phase 2: Verification -->
+                <div class="form-phase" data-phase="2" id="phase2">
+                    <div class="form-group">
+                        <label for="verificationMethod">Verification Method</label>
+                        <select id="verificationMethod" class="form-control" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); color: var(--text-primary); font-family: 'Poppins', sans-serif; font-size: 1rem;">
+                            <option value="email">Email Verification</option>
+                            <option value="phone">Phone Verification</option>
+                            <option value="totp">Authenticator App</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Verification Code</label>
+                        <div class="otp-inputs">
+                            <input type="text" class="otp-input" maxlength="1" data-index="0">
+                            <input type="text" class="otp-input" maxlength="1" data-index="1">
+                            <input type="text" class="otp-input" maxlength="1" data-index="2">
+                            <input type="text" class="otp-input" maxlength="1" data-index="3">
+                            <input type="text" class="otp-input" maxlength="1" data-index="4">
+                            <input type="text" class="otp-input" maxlength="1" data-index="5">
+                        </div>
+                    </div>
+                    
+                    <div class="resend-otp">
+                        <span>Didn't receive code? <a href="#" id="resendCode">Resend Code</a></span>
+                        <div class="timer" id="timer" style="margin-top: 10px; display: none;"></div>
+                    </div>
+                    
+                    <div class="phase-navigation">
+                        <button type="button" class="nav-btn prev" id="prevToPhase1">Previous</button>
+                        <button type="button" class="nav-btn next" id="nextToPhase3">Verify</button>
+                    </div>
+                </div>
+                
+                <!-- Phase 3: Completion -->
+                <div class="form-phase" data-phase="3" id="phase3">
+                    <div style="text-align: center; padding: 2rem 0;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+                        <h3 style="margin-bottom: 1rem;">Authentication Successful!</h3>
+                        <p>You're now securely logged in to MegaAI. Redirecting you to your dashboard...</p>
+                        
+                        <div style="margin-top: 2rem;">
+                            <div class="loading-spinner" style="display: inline-block; width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                            <div id="countdown">Redirecting in 3 seconds...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="auth.html#register">Register here</a></p>
+                <p>By signing in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="enhanced_script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Multi-phase authentication flow
+            const phases = document.querySelectorAll('.form-phase');
+            const steps = document.querySelectorAll('.step');
+            const nextToPhase2 = document.getElementById('nextToPhase2');
+            const nextToPhase3 = document.getElementById('nextToPhase3');
+            const prevToPhase1 = document.getElementById('prevToPhase1');
+            const loginUsername = document.getElementById('loginUsername');
+            const loginPassword = document.getElementById('loginPassword');
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const countdownElement = document.getElementById('countdown');
+            
+            let currentPhase = 1;
+            
+            // Update progress steps
+            function updateSteps(phase) {
+                steps.forEach(step => {
+                    const stepNum = parseInt(step.getAttribute('data-step'));
+                    if (stepNum < phase) {
+                        step.classList.remove('active');
+                        step.classList.add('completed');
+                    } else if (stepNum === phase) {
+                        step.classList.add('active');
+                        step.classList.remove('completed');
+                    } else {
+                        step.classList.remove('active');
+                        step.classList.remove('completed');
+                    }
+                });
+            }
+            
+            // Navigate to specific phase
+            function goToPhase(phaseNumber) {
+                phases.forEach(phase => {
+                    if (parseInt(phase.getAttribute('data-phase')) === phaseNumber) {
+                        phase.classList.add('active');
+                    } else {
+                        phase.classList.remove('active');
+                    }
+                });
+                
+                currentPhase = phaseNumber;
+                updateSteps(phaseNumber);
+            }
+            
+            // Phase 1: Next button
+            nextToPhase2.addEventListener('click', function() {
+                // Validate login credentials
+                if (loginUsername.value.trim() === '') {
+                    alert('Please enter your username');
+                    loginUsername.focus();
+                    return;
+                }
+                
+                if (loginPassword.value.trim() === '') {
+                    alert('Please enter your password');
+                    loginPassword.focus();
+                    return;
+                }
+                
+                // Try API first, fall back to localStorage
+                fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        username: loginUsername.value, 
+                        password: loginPassword.value 
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Store user info in localStorage
+                        localStorage.setItem('currentUser', JSON.stringify(data.user));
+                        goToPhase(2);
+                                    
+                        // Simulate sending verification code
+                        setTimeout(() => {
+                            alert('Verification code sent to your selected method!');
+                        }, 500);
+                    } else {
+                        alert(data.error || 'Invalid username or password');
+                    }
+                })
+                .catch(error => {
+                    console.warn('API login failed, trying localStorage...', error);
+                                
+                    // Fallback to localStorage
+                    const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+                    const user = storedUsers.find(u => u.username === loginUsername.value && u.password === loginPassword.value);
+                                
+                    if (!user) {
+                        alert('Invalid username or password');
+                        return;
+                    }
+                                
+                    goToPhase(2);
+                                
+                    // Simulate sending verification code
+                    setTimeout(() => {
+                        alert('Verification code sent to your selected method!');
+                    }, 500);
+                });
+            });
+            
+            // Phase 2: Previous button
+            prevToPhase1.addEventListener('click', function() {
+                goToPhase(1);
+            });
+            
+            // Phase 2: Next button
+            nextToPhase3.addEventListener('click', function() {
+                // Validate OTP
+                let otp = '';
+                otpInputs.forEach(input => {
+                    otp += input.value;
+                });
+                
+                if (otp.length !== 6) {
+                    alert('Please enter the 6-digit verification code');
+                    return;
+                }
+                
+                // Simulate OTP verification and complete login
+                // Store user info in localStorage
+                const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = storedUsers.find(u => u.username === loginUsername.value && u.password === loginPassword.value);
+                            
+                if (user) {
+                    localStorage.setItem('currentUser', JSON.stringify({
+                        username: user.username,
+                        email: user.email
+                    }));
+                }
+                            
+                goToPhase(3);
+                            
+                // Start countdown and redirect
+                let count = 3;
+                const countdownInterval = setInterval(() => {
+                    count--;
+                    countdownElement.textContent = `Redirecting in ${count} seconds...`;
+                    if (count <= 0) {
+                        clearInterval(countdownInterval);
+                        // Redirect to main page after successful login
+                        window.location.href = 'enhanced_index.html';
+                    }
+                }, 1000);
+            });
+            
+            // OTP input handling
+            otpInputs.forEach((input, index) => {
+                input.addEventListener('input', function() {
+                    if (this.value.length === 1 && index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+            });
+            
+            // Resend code functionality
+            document.getElementById('resendCode').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('New verification code sent!');
+                
+                // Reset timer
+                const timerElement = document.getElementById('timer');
+                timerElement.style.display = 'block';
+                
+                let timeLeft = 30;
+                timerElement.textContent = `Resend available in ${timeLeft}s`;
+                
+                const timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerElement.textContent = `Resend available in ${timeLeft}s`;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerElement.style.display = 'none';
+                    }
+                }, 1000);
+            });
+            
+            // Password toggle functionality
+            function setupPasswordToggle(inputId, toggleId) {
+                const toggle = document.getElementById(toggleId);
+                if (toggle) {
+                    toggle.addEventListener('click', function() {
+                        const passwordInput = document.getElementById(inputId);
+                        const icon = this.querySelector('i');
+                        
+                        if (passwordInput.type === 'password') {
+                            passwordInput.type = 'text';
+                            icon.classList.remove('fa-eye');
+                            icon.classList.add('fa-eye-slash');
+                        } else {
+                            passwordInput.type = 'password';
+                            icon.classList.remove('fa-eye-slash');
+                            icon.classList.add('fa-eye');
+                        }
+                    });
+                }
+            }
+            
+            setupPasswordToggle('loginPassword', 'toggleLoginPassword');
+            
+            // Initialize first phase
+            updateSteps(1);
+            
+            // Create animated particles
+            createParticles();
+        });
+        
+        // Create animated particles
+        function createParticles() {
+            const particleContainer = document.querySelector('.animated-bg');
+            if (!particleContainer) return;
+            
+            // Clear existing particles
+            particleContainer.innerHTML = '';
+            
+            // Create new particles
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 10 + 2;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 15;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random color
+                const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#06b6d4'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = randomColor;
+                particle.style.boxShadow = `0 0 15px ${randomColor}`;
+                
+                particleContainer.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>

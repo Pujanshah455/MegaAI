@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Large AI models
+*.h5
+*.tflite
+*.sav
+*.pkl
+
+# Videos
+*.mp4
+
+# Documents
+*.pdf
+*.docx
+*.pptx
+
+# Images datasets
+Brain_Tumor/
+dataset/
+
+# Node
+node_modules/
+
+# Logs
+*.log

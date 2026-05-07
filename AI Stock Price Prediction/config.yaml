@@ -1,0 +1,19 @@
+credentials:
+  usernames:
+    jsmith:
+      email: "jsmith@gmail.com"
+      name: "John Smith"
+      password: "$2b$12$Z0H9l.C/oE/O.2p0Y.M0hO.U/w.N0m.Z0m.Z0m.Z0m.Z0m." # Replace with a hashed password
+    rpace:
+      email: "rpace@gmail.com"
+      name: "Rebecca Pace"
+      password: "$2b$12$Z0H9l.C/oE/O.2p0Y.M0hO.U/w.N0m.Z0m.Z0m.Z0m.Z0m." # Replace with a hashed password
+
+cookie:
+  expiry_days: 30
+  key: "some_secret_key_for_cookie_signing" # Replace with a strong secret key
+  name: "your_app_cookie_name"
+
+preauthorized:
+  emails:
+    - "john.doe@example.com"

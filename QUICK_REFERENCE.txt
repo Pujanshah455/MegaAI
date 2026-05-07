@@ -1,0 +1,121 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                  🚀 MegaAI - QUICK REFERENCE CARD                    ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ 🎯 GETTING STARTED                                                  │
+└─────────────────────────────────────────────────────────────────────┘
+
+1️⃣  START ALL TOOLS:
+    → Double-click: launch_megaai.bat
+    → OR run: python launch_all_tools.py
+
+2️⃣  OPEN LANDING PAGE:
+    → Open index.html in your browser
+
+3️⃣  LAUNCH A TOOL:
+    → Click any tool card
+    → Tool opens automatically!
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ 🛠️  AVAILABLE TOOLS & PORTS                                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌────┬──────────────────────────┬────────┬─────────────────────────┐
+│ #  │ Tool Name                │ Port   │ URL                     │
+├────┼──────────────────────────┼────────┼─────────────────────────┤
+│ 1  │ Health Assistant         │ 8501   │ http://localhost:8501   │
+│ 2  │ Spam Detection           │ 8502   │ http://localhost:8502   │
+│ 3  │ Resume Screening         │ 8503   │ http://localhost:8503   │
+│ 4  │ Stock Price Predictor    │ 8504   │ http://localhost:8504   │
+│ 5  │ Image Caption Generator  │ 8505   │ http://localhost:8505   │
+│ 6  │ Scholar Assistant        │ 8506   │ http://localhost:8506   │
+│ 7  │ Diet & Recipe Assistant  │ 8507   │ http://localhost:8507   │
+│ 8  │ Finance Advisor          │ N/A    │ (HTML file)             │
+├────┼──────────────────────────┼────────┼─────────────────────────┤
+│ 🔧 │ Flask API Server         │ 5000   │ http://localhost:5000   │
+└────┴──────────────────────────┴────────┴─────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ ⚡ QUICK COMMANDS                                                    │
+└─────────────────────────────────────────────────────────────────────┘
+
+START SYSTEM:
+  launch_megaai.bat
+
+STOP SYSTEM:
+  Press Ctrl+C in the console window
+
+TEST TOOLS:
+  python test_tools_accessibility.py
+
+INSTALL DEPENDENCIES:
+  pip install -r requirements_api.txt
+  pip install streamlit flask
+
+CHECK PORT USAGE:
+  netstat -ano | findstr :8501
+
+KILL PROCESS ON PORT:
+  taskkill /PID <process_id> /F
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ 🔍 TROUBLESHOOTING                                                  │
+└─────────────────────────────────────────────────────────────────────┘
+
+Problem: "Tool might not be running"
+Fix:     Make sure launch_megaai.bat is running
+         Wait 10-30 seconds after starting
+
+Problem: Port already in use
+Fix:     Kill the process using that port
+         OR restart your computer
+
+Problem: Module not found
+Fix:     pip install -r requirements_api.txt
+         pip install streamlit
+
+Problem: Popup blocked
+Fix:     Allow popups in browser settings
+         OR right-click card → Open in new tab
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ 📁 KEY FILES                                                        │
+└─────────────────────────────────────────────────────────────────────┘
+
+launch_all_tools.py          → Main launcher script
+launch_megaai.bat            → Windows quick start
+index.html                   → Landing page
+script.js                    → Tool navigation
+styles.css                   → Styling
+LAUNCH_GUIDE.md              → Detailed guide
+INTEGRATION_SUMMARY.md       → Technical details
+test_tools_accessibility.py  → Test script
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ 💡 TIPS & TRICKS                                                    │
+└─────────────────────────────────────────────────────────────────────┘
+
+✓ Keep the console window open while using tools
+✓ Wait 10-30 seconds after starting for tools to load
+✓ Use Chrome or Edge for best compatibility
+✓ You can have multiple tools open at once
+✓ Press Tab to navigate cards, Enter to launch
+✓ Bookmark index.html for quick access
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ 🎯 WHAT EACH TOOL DOES                                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+🏥 Health Assistant          → Predict diabetes, heart disease, Parkinson's
+📩 Spam Detection           → Identify spam messages
+📄 Resume Screening         → Categorize resumes automatically
+📈 Stock Price Predictor    → Predict stock prices with ML
+🖼️  Image Caption Generator  → Generate captions for images
+📚 Scholar Assistant        → Analyze research papers
+🍽️  Diet & Recipe Assistant → Get personalized diet plans
+💰 Finance Advisor          → Budget planning & investments
+
+╔══════════════════════════════════════════════════════════════════════╗
+║  Need help? Check LAUNCH_GUIDE.md for detailed instructions         ║
+╚══════════════════════════════════════════════════════════════════════╝
